@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field
 from typing import List, Optional
 
+
 class Project(BaseModel):
     name: str = Field(description="Name of the project")
     description: str = Field(description="Brief summary of what the project does and its impact")
@@ -21,3 +22,8 @@ class StructuredResume(BaseModel):
     experience: List[Experience] = Field(default_factory=list, description="Work or internship experience")
     projects: List[Project] = Field(default_factory=list, description="Notable academic or personal projects")
     suggested_roles: List[str] = Field(description="3 to 5 job titles that best fit this candidate's profile")
+
+class SearchQueries(BaseModel):
+    queries: List[str] = Field(
+        description="2 to 3 short, high-signal job search queries (2-4 words each, no city names or boolean operators)."
+    )

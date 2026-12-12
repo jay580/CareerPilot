@@ -13,7 +13,7 @@ load_dotenv()
 if __name__ == "__main__":
     # Mock initial LangGraph state
     initial_state = {
-        "pdf_path": "C:\\Users\\jnark\\Downloads\\Jay_CV.pdf",  # Place a test PDF in your root folder
+        "pdf_path": "C:\\Users\\jnark\\Downloads\\WhatsApp Image 2026-12-12 at 16.52.54.pdf",  # Place a test PDF in your root folder
         "user_preferences": {"target_role": "AI/ML Intern", "location": "Remote"}
     }
 

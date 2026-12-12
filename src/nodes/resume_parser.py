@@ -43,6 +43,7 @@ def resume_parser_node(state: JobSearchState) -> dict:
                 "Extract key information from the provided resume text accurately. "
                 "Normalize skill names (e.g., 'React.js' -> 'React', 'Postgres' -> 'PostgreSQL'). "
                 "Do not invent or hallucinate experience or skills not present in the text."
+                "While listing skills, list them in order of relevance and frequency. "
             )),
             ("human", "Parse the following resume:\n\n{resume_text}")
         ])
@@ -59,3 +60,6 @@ def resume_parser_node(state: JobSearchState) -> dict:
 
     except Exception as e:
         return {"error": f"Resume parsing failed: {str(e)}"}
+
+
+    
