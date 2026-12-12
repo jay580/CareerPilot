@@ -1,16 +1,23 @@
-from typing import Any, TypedDict
+from typing import TypedDict, List, Optional, Dict, Any
 
-from .schemas import CareerAdvice, JobMatch, ResumeProfile
-
-
-class JobSearchState(TypedDict, total=False):
+class JobSearchState(TypedDict):
+    # Inputs
+    pdf_path: str
+    user_preferences: Dict[str, Any]      # e.g., {"target_role": "AI Engineer", "location": "Remote"}
+    
+    # Part 1: Resume Parser Outputs
     raw_resume_text: str
-    user_preferences: dict[str, Any]
-    structured_resume: ResumeProfile
-    search_queries: list[str]
-    raw_jobs: list[dict[str, Any]]
-    search_attempts: int
-    matched_jobs: list[JobMatch]
-    career_advice: CareerAdvice
-    selected_job_id: str | None
-    cover_letter: str | None
+    structured_resume: Optional[Dict[str, Any]]
+    
+    # Part 2: Search & Matching Outputs (To be built next)
+    search_queries: List[str]
+    raw_jobs: List[Dict[str, Any]]
+    matched_jobs: List[Dict[str, Any]]
+    
+    # Part 3: Advisor & Cover Letter Outputs
+    career_advice: Optional[Dict[str, Any]]
+    selected_job_id: Optional[str]
+    cover_letter: Optional[str]
+    
+    # Error handling
+    error: Optional[str]

@@ -1,22 +1,23 @@
 from pydantic import BaseModel, Field
+from typing import List, Optional
 
+class Project(BaseModel):
+    name: str = Field(description="Name of the project")
+    description: str = Field(description="Brief summary of what the project does and its impact")
+    tech_stack: List[str] = Field(description="Technologies, frameworks, or languages used")
 
-class ResumeProfile(BaseModel):
-    skills: list[str] = Field(default_factory=list)
-    experience_years: float | None = None
-    projects: list[str] = Field(default_factory=list)
-    education: list[str] = Field(default_factory=list)
-    preferred_roles: list[str] = Field(default_factory=list)
+class Experience(BaseModel):
+    role: str = Field(description="Job title or internship role")
+    company: str = Field(description="Company or organization name")
+    duration: str = Field(description="Duration, e.g., 'Jun 2025 - Aug 2025' or '2 years'")
+    highlights: List[str] = Field(description="Key achievements or responsibilities")
 
-
-class JobMatch(BaseModel):
-    job_id: str
-    match_score: float = Field(ge=0, le=100)
-    matching_skills: list[str] = Field(default_factory=list)
-    missing_skills: list[str] = Field(default_factory=list)
-
-
-class CareerAdvice(BaseModel):
-    resume_bullet_rewrites: list[str] = Field(default_factory=list)
-    ats_keyword_gaps: list[str] = Field(default_factory=list)
-    recommended_skills_or_projects: list[str] = Field(default_factory=list)
+class StructuredResume(BaseModel):
+    candidate_name: str = Field(description="Full name of the candidate")
+    summary: str = Field(description="2-3 sentence professional summary of the candidate's profile")
+    skills: List[str] = Field(description="Normalized list of technical skills, languages, frameworks, and tools")
+    total_experience_years: float = Field(description="Estimated total years of work/internship experience (0.0 if fresher/student)")
+    education: List[str] = Field(description="Degrees, institutions, and graduation years")
+    experience: List[Experience] = Field(default_factory=list, description="Work or internship experience")
+    projects: List[Project] = Field(default_factory=list, description="Notable academic or personal projects")
+    suggested_roles: List[str] = Field(description="3 to 5 job titles that best fit this candidate's profile")

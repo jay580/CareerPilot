@@ -1,22 +1,26 @@
-import unittest
+import json
+import sys
+from pathlib import Path
 
-from src.schemas import ResumeProfile
+from dotenv import load_dotenv
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-class ResumeParserScaffoldTests(unittest.TestCase):
-    def test_resume_profile_contains_only_career_fields(self):
-        profile = ResumeProfile(
-            skills=["Python"],
-            experience_years=3,
-            projects=["Job search app"],
-            education=["BSc Computer Science"],
-            preferred_roles=["Data Analyst"],
-        )
+from src.nodes.resume_parser import resume_parser_node
 
-        self.assertEqual(profile.skills, ["Python"])
-        self.assertNotIn("age", ResumeProfile.model_fields)
-        self.assertNotIn("address", ResumeProfile.model_fields)
-
+load_dotenv()
 
 if __name__ == "__main__":
-    unittest.main()
+    # Mock initial LangGraph state
+    initial_state = {
+        "pdf_path": "C:\\Users\\jnark\\Downloads\\Jay_CV.pdf",  # Place a test PDF in your root folder
+        "user_preferences": {"target_role": "AI/ML Intern", "location": "Remote"}
+    }
+
+    result = resume_parser_node(initial_state)
+
+    if result.get("error"):
+        print("Error:", result["error"])
+    else:
+        print("=== PARSED STRUCTURED RESUME ===")
+        print(json.dumps(result["structured_resume"], indent=2))

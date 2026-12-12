@@ -8,3 +8,7 @@ streamlit
 python-dotenv
 psycopg[binary]
 langgraph-checkpoint-postgres
+requests
+python-jobspy
+beautifulsoup4
+psycopg[binary]
